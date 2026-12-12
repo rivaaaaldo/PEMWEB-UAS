@@ -10,7 +10,7 @@
         background:
             linear-gradient(90deg, rgba(13,15,16,.98) 0%,
             rgba(13,15,16,.88) 45%, rgba(13,15,16,.15) 100%),
-            url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1800&q=85');
+            url('/images/hero-lab.webp');
         background-size: cover;
         background-position: center;
         min-height: 470px;
@@ -192,7 +192,7 @@
         <div class="hero-content">
 
             <div class="section-label mb-4">
-                Laboratory Equipment Lending
+                Computer Laboratory Equipment Lending
             </div>
 
             <h1 class="hero-title mb-4">
@@ -201,7 +201,7 @@
             </h1>
 
             <p class="hero-description mb-4">
-                Akses peralatan laboratorium untuk mendukung
+                Akses peralatan laboratorium komputer untuk mendukung
                 kegiatan akademik, praktikum, dan penelitian.
                 Temukan peralatan yang kamu butuhkan dengan mudah.
             </p>
@@ -289,7 +289,7 @@
                 </h2>
 
                 <p class="text-secondary small mb-0">
-                    Temukan peralatan laboratorium untuk
+                    Temukan peralatan laboratorium komputer untuk
                     mendukung kegiatan akademikmu.
                 </p>
             </div>
