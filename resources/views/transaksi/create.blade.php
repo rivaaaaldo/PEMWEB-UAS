@@ -15,6 +15,17 @@
         font-size: 12px;
     }
 
+    .transaksi-form-back-link {
+        color: var(--bronze-light);
+        font-size: 11px;
+        text-decoration: none;
+        transition: color .2s ease;
+    }
+
+    .transaksi-form-back-link:hover {
+        color: var(--text-main);
+    }
+
     .transaksi-form-card {
         background: var(--bg-card);
         border: 1px solid var(--border-color);
@@ -140,6 +151,7 @@
         font-weight: 700;
         padding: 10px 17px;
         border-radius: 7px;
+        transition: all .2s ease;
     }
 
     .btn-transaksi-primary:hover {
@@ -155,6 +167,7 @@
         font-size: 11px;
         padding: 10px 17px;
         border-radius: 7px;
+        transition: all .2s ease;
     }
 
     .btn-transaksi-cancel:hover {
@@ -172,6 +185,26 @@
             padding: 20px !important;
         }
     }
+
+    @media (max-width: 575.98px) {
+        .transaksi-form-footer {
+            display: grid !important;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 10px !important;
+        }
+
+        .transaksi-form-footer .btn {
+            width: 100%;
+            text-align: center;
+            justify-content: center;
+        }
+    }
+
+    @media (max-width: 360px) {
+        .transaksi-form-footer {
+            grid-template-columns: 1fr;
+        }
+    }
 </style>
 @endpush
 
@@ -182,8 +215,7 @@
     {{-- Navigasi Kembali --}}
     <div class="mb-3">
         <a href="{{ route('transaksi.index') }}"
-           class="text-decoration-none"
-           style="color: var(--bronze-light); font-size: 11px;">
+           class="transaksi-form-back-link">
             <i class="bi bi-arrow-left me-1"></i>
             Kembali ke Data Transaksi
         </a>

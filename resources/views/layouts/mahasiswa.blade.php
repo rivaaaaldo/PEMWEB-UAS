@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -35,24 +34,47 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
         body {
             margin: 0;
             background: var(--bg-main);
             color: var(--text-main);
             font-family: 'Inter', sans-serif;
             font-size: 14px;
+            overflow-x: hidden;
         }
 
         a {
             text-decoration: none;
         }
 
-        /* NAVBAR */
+        button {
+            font-family: inherit;
+        }
+
+        /* ==============================
+           NAVBAR
+        ============================== */
 
         .luxury-navbar {
             min-height: 76px;
             background: rgba(17, 19, 21, 0.97);
             border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(15px);
+            z-index: 1030;
+        }
+
+        .luxury-navbar .container {
+            min-height: 76px;
+        }
+
+        .navbar-brand {
+            min-width: 0;
+            margin-right: 15px;
         }
 
         .brand-mark {
@@ -75,6 +97,7 @@
             font-weight: 700;
             letter-spacing: 1px;
             line-height: 1;
+            white-space: nowrap;
         }
 
         .brand-subtitle {
@@ -100,7 +123,9 @@
             border-bottom: 2px solid var(--bronze);
         }
 
-        /* BUTTONS */
+        /* ==============================
+           BUTTONS
+        ============================== */
 
         .btn-bronze {
             background: var(--bronze);
@@ -111,6 +136,7 @@
             font-size: 12px;
             font-weight: 700;
             transition: all 0.2s;
+            white-space: nowrap;
         }
 
         .btn-bronze:hover {
@@ -135,7 +161,9 @@
             border-color: var(--bronze);
         }
 
-        /* ACCOUNT DROPDOWN */
+        /* ==============================
+           ACCOUNT DROPDOWN
+        ============================== */
 
         .account-dropdown .dropdown-menu {
             background: var(--bg-card);
@@ -173,21 +201,16 @@
             margin: 0;
         }
 
-        .account-dropdown .dropdown-item button {
-            color: inherit;
-            background: transparent;
-            border: 0;
-            padding: 0;
+        .account-dropdown form button {
             width: 100%;
             text-align: left;
-            font: inherit;
+            background: transparent;
+            border: 0;
         }
 
-        .account-dropdown .dropdown-item button:hover {
-            color: var(--bronze-light);
-        }
-
-        /* GENERAL */
+        /* ==============================
+           GENERAL
+        ============================== */
 
         .section-label {
             color: var(--bronze-light);
@@ -208,7 +231,9 @@
             min-height: 70vh;
         }
 
-        /* FOOTER */
+        /* ==============================
+           FOOTER
+        ============================== */
 
         .luxury-footer {
             background: #0d0f10;
@@ -248,41 +273,190 @@
             color: var(--bronze-light);
         }
 
-        /* MOBILE */
+        /* ==============================
+           TABLET
+        ============================== */
 
-        .navbar-toggler {
-            border-color: var(--border-color);
-        }
+        @media (max-width: 991.98px) {
 
-        .navbar-toggler:focus {
-            box-shadow: none;
-        }
-
-        .navbar-toggler-icon {
-            filter: invert(1);
-        }
-
-        @media (max-width: 991px) {
-            .luxury-navbar .nav-link {
-                padding: 12px 0 !important;
-                border-bottom: none !important;
+            .luxury-navbar .container {
+                min-height: 70px;
             }
 
             .luxury-navbar .navbar-collapse {
-                padding: 15px 0;
+                padding: 12px 0 18px;
+                border-top: 1px solid var(--border-color);
+                margin-top: 8px;
             }
 
             .luxury-navbar .navbar-nav {
-                margin-bottom: 15px;
+                width: 100%;
+                margin-bottom: 12px;
             }
 
-            .account-dropdown .dropdown-menu {
+            .luxury-navbar .nav-link {
+                padding: 13px 12px !important;
+                border-radius: 8px;
+                border-bottom: none !important;
+            }
+
+            .luxury-navbar .nav-link:hover,
+            .luxury-navbar .nav-link.active {
+                background: rgba(177, 138, 96, 0.09);
+                color: var(--bronze-light);
+            }
+
+            .luxury-navbar .navbar-nav .nav-item {
+                width: 100%;
+            }
+
+            .luxury-navbar .navbar-collapse > div {
+                width: 100%;
                 margin-top: 8px !important;
             }
 
-            .luxury-navbar .nav-link.active {
-                border-bottom: none;
-                color: var(--bronze-light);
+            .luxury-navbar .navbar-collapse .btn-bronze,
+            .luxury-navbar .navbar-collapse .btn-outline-bronze {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                min-height: 44px;
+            }
+
+            .account-dropdown {
+                width: 100%;
+            }
+
+            .account-dropdown .dropdown-menu {
+                position: static !important;
+                width: 100%;
+                margin-top: 8px !important;
+                transform: none !important;
+            }
+
+            .account-dropdown .dropdown-toggle::after {
+                margin-left: auto;
+            }
+
+            .account-dropdown .dropdown-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+            }
+
+            .footer-bottom .container {
+                align-items: flex-start !important;
+            }
+        }
+
+        /* ==============================
+           MOBILE
+        ============================== */
+
+        @media (max-width: 575.98px) {
+
+            body {
+                font-size: 13px;
+            }
+
+            .luxury-navbar .container {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .brand-mark {
+                width: 36px;
+                height: 36px;
+                font-size: 19px;
+            }
+
+            .brand-name {
+                font-size: 19px;
+                letter-spacing: 0.6px;
+            }
+
+            .brand-subtitle {
+                font-size: 8px;
+                letter-spacing: 2.5px;
+                margin-top: 4px;
+            }
+
+            .navbar-brand {
+                gap: 10px !important;
+                margin-right: 8px;
+            }
+
+            .navbar-toggler {
+                padding: 6px 9px;
+                border: 1px solid var(--border-color);
+                border-radius: 8px;
+                flex-shrink: 0;
+            }
+
+            .navbar-toggler-icon {
+                width: 21px;
+                height: 21px;
+                filter: invert(1);
+            }
+
+            .luxury-footer .container {
+                padding-left: 22px;
+                padding-right: 22px;
+            }
+
+            .luxury-footer .row {
+                text-align: left;
+            }
+
+            .luxury-footer .row > div {
+                width: 100%;
+            }
+
+            .luxury-footer .footer-bottom {
+                line-height: 1.8;
+            }
+
+            .footer-bottom .container > div {
+                align-items: flex-start;
+                gap: 8px !important;
+            }
+
+            .footer-bottom .container > div span {
+                line-height: 1.7;
+            }
+
+            .footer-admin-link {
+                font-size: 10px;
+            }
+
+            .footer-brand {
+                font-size: 21px;
+            }
+        }
+
+        /* EXTRA SMALL DEVICES */
+
+        @media (max-width: 360px) {
+
+            .brand-name {
+                font-size: 17px;
+            }
+
+            .brand-subtitle {
+                font-size: 7px;
+                letter-spacing: 2px;
+            }
+
+            .brand-mark {
+                width: 33px;
+                height: 33px;
+                font-size: 17px;
+            }
+
+            .navbar-toggler {
+                padding: 5px 7px;
             }
         }
     </style>
@@ -357,7 +531,9 @@
                                     aria-expanded="false">
 
                                 <i class="bi bi-person-circle me-2"></i>
-                                {{ auth()->user()->name }}
+                                <span class="text-truncate">
+                                    {{ auth()->user()->name }}
+                                </span>
 
                             </button>
 
