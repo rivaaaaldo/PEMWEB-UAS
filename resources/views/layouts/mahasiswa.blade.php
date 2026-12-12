@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -46,6 +47,8 @@
             text-decoration: none;
         }
 
+        /* NAVBAR */
+
         .luxury-navbar {
             min-height: 76px;
             background: rgba(17, 19, 21, 0.97);
@@ -62,6 +65,7 @@
             justify-content: center;
             color: var(--bronze-light);
             font-size: 22px;
+            flex-shrink: 0;
         }
 
         .brand-name {
@@ -96,6 +100,8 @@
             border-bottom: 2px solid var(--bronze);
         }
 
+        /* BUTTONS */
+
         .btn-bronze {
             background: var(--bronze);
             color: #171717;
@@ -117,15 +123,71 @@
             color: var(--bronze-light);
             border: 1px solid var(--bronze);
             border-radius: 30px;
-            padding: 10px 22px;
+            padding: 10px 18px;
             font-size: 12px;
             transition: all 0.2s;
         }
 
-        .btn-outline-bronze:hover {
+        .btn-outline-bronze:hover,
+        .btn-outline-bronze:focus {
             background: var(--bronze);
             color: #171717;
+            border-color: var(--bronze);
         }
+
+        /* ACCOUNT DROPDOWN */
+
+        .account-dropdown .dropdown-menu {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 8px;
+            min-width: 220px;
+            margin-top: 12px !important;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .account-dropdown .dropdown-item {
+            color: var(--text-muted);
+            font-size: 12px;
+            padding: 11px 12px;
+            border-radius: 7px;
+            transition: all 0.2s;
+        }
+
+        .account-dropdown .dropdown-item:hover,
+        .account-dropdown .dropdown-item:focus {
+            background: rgba(177, 138, 96, 0.13);
+            color: var(--bronze-light);
+        }
+
+        .account-dropdown .dropdown-divider {
+            border-color: var(--border-color);
+        }
+
+        .account-dropdown .dropdown-toggle::after {
+            margin-left: 8px;
+        }
+
+        .account-dropdown form {
+            margin: 0;
+        }
+
+        .account-dropdown .dropdown-item button {
+            color: inherit;
+            background: transparent;
+            border: 0;
+            padding: 0;
+            width: 100%;
+            text-align: left;
+            font: inherit;
+        }
+
+        .account-dropdown .dropdown-item button:hover {
+            color: var(--bronze-light);
+        }
+
+        /* GENERAL */
 
         .section-label {
             color: var(--bronze-light);
@@ -145,6 +207,8 @@
         .main-content {
             min-height: 70vh;
         }
+
+        /* FOOTER */
 
         .luxury-footer {
             background: #0d0f10;
@@ -174,6 +238,18 @@
             font-size: 11px;
         }
 
+        .footer-admin-link {
+            color: #777b7d;
+            font-size: 10px;
+            transition: color 0.2s;
+        }
+
+        .footer-admin-link:hover {
+            color: var(--bronze-light);
+        }
+
+        /* MOBILE */
+
         .navbar-toggler {
             border-color: var(--border-color);
         }
@@ -195,6 +271,19 @@
             .luxury-navbar .navbar-collapse {
                 padding: 15px 0;
             }
+
+            .luxury-navbar .navbar-nav {
+                margin-bottom: 15px;
+            }
+
+            .account-dropdown .dropdown-menu {
+                margin-top: 8px !important;
+            }
+
+            .luxury-navbar .nav-link.active {
+                border-bottom: none;
+                color: var(--bronze-light);
+            }
         }
     </style>
 
@@ -207,6 +296,7 @@
     <nav class="navbar navbar-expand-lg luxury-navbar sticky-top">
         <div class="container">
 
+            <!-- BRAND -->
             <a href="{{ route('mahasiswa.beranda') }}"
                class="navbar-brand d-flex align-items-center gap-3">
 
@@ -221,7 +311,9 @@
 
             </a>
 
-            <button class="navbar-toggler" type="button"
+            <!-- MOBILE TOGGLER -->
+            <button class="navbar-toggler"
+                    type="button"
                     data-bs-toggle="collapse"
                     data-bs-target="#navbarMahasiswa"
                     aria-controls="navbarMahasiswa"
@@ -233,6 +325,7 @@
 
             <div class="collapse navbar-collapse" id="navbarMahasiswa">
 
+                <!-- NAVIGATION LINKS -->
                 <ul class="navbar-nav mx-auto">
 
                     <li class="nav-item">
@@ -249,62 +342,74 @@
                         </a>
                     </li>
 
-                    @auth
-                        <li class="nav-item">
-                            <a href="{{ route('mahasiswa.riwayat') }}"
-                            class="nav-link {{ request()->routeIs('mahasiswa.riwayat') ? 'active' : '' }}">
-                                Riwayat Peminjaman
-                            </a>
-                        </li>
-                    @endauth
                 </ul>
 
-                
-                    
-                    <div class="d-flex align-items-center flex-wrap gap-3 mt-3 mt-lg-0">
+                <!-- ACCOUNT / LOGIN -->
+                <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
 
-                        <a href="{{ route('mahasiswa.katalog') }}"
-                        class="btn btn-outline-bronze">
-                            <i class="bi bi-search me-1"></i>
-                            Jelajahi
+                    @auth
+
+                        <div class="dropdown account-dropdown">
+
+                            <button class="btn btn-outline-bronze dropdown-toggle"
+                                    type="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+
+                                <i class="bi bi-person-circle me-2"></i>
+                                {{ auth()->user()->name }}
+
+                            </button>
+
+                            <ul class="dropdown-menu dropdown-menu-end">
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       href="{{ route('mahasiswa.riwayat') }}">
+
+                                        <i class="bi bi-clock-history me-2"></i>
+                                        Riwayat Peminjaman
+
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+
+                                <li>
+                                    <form action="{{ route('mahasiswa.logout') }}"
+                                          method="POST">
+                                        @csrf
+
+                                        <button type="submit"
+                                                class="dropdown-item">
+
+                                            <i class="bi bi-box-arrow-right me-2"></i>
+                                            Logout
+
+                                        </button>
+                                    </form>
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                    @else
+
+                        <a href="{{ route('auth.google') }}"
+                           class="btn btn-bronze">
+
+                            <i class="bi bi-google me-2"></i>
+                            Login dengan Google
+
                         </a>
 
-                        @auth
-                            <div class="d-flex align-items-center flex-wrap gap-2">
+                    @endauth
 
-                                <span class="text-light small">
-                                    <i class="bi bi-person-circle me-1"></i>
-                                    {{ auth()->user()->name }}
-                                </span>
+                </div>
 
-                                <form action="{{ route('mahasiswa.logout') }}"
-                                    method="POST"
-                                    class="m-0">
-                                    @csrf
-
-                                    <button type="submit" class="btn btn-outline-bronze">
-                                        <i class="bi bi-box-arrow-right me-1"></i>
-                                        Logout
-                                    </button>
-                                </form>
-
-                            </div>
-                        @else
-                            <a href="{{ route('auth.google') }}"
-                            class="btn btn-bronze">
-                                <i class="bi bi-google me-2"></i>
-                                Login dengan Google
-                            </a>
-                        @endauth
-
-                        {{-- Login Admin --}}
-                        <a href="{{ route('admin.login') }}"
-                        class="btn btn-outline-bronze">
-                            <i class="bi bi-shield-lock me-1"></i>
-                            Admin
-                        </a>
-
-                    </div>
             </div>
         </div>
     </nav>
@@ -321,19 +426,25 @@
 
             <div class="row align-items-center gy-4">
 
+                <!-- BRAND -->
                 <div class="col-lg-4">
                     <div class="d-flex align-items-center gap-3">
+
                         <span class="brand-mark">
                             <i class="bi bi-asterisk"></i>
                         </span>
 
                         <div>
                             <div class="footer-brand">LAB INVENTORY</div>
-                            <small class="text-secondary">University Laboratory Portal</small>
+                            <small class="text-secondary">
+                                University Laboratory Portal
+                            </small>
                         </div>
+
                     </div>
                 </div>
 
+                <!-- DESCRIPTION -->
                 <div class="col-lg-4">
                     <p class="small mb-0">
                         Mendukung kegiatan pendidikan dan penelitian
@@ -341,16 +452,25 @@
                     </p>
                 </div>
 
+                <!-- FOOTER LINKS -->
                 <div class="col-lg-4">
                     <div class="d-flex flex-wrap gap-4 justify-content-lg-end">
+
                         <a href="{{ route('mahasiswa.beranda') }}"
-                           class="footer-link">Beranda</a>
+                           class="footer-link">
+                            Beranda
+                        </a>
 
                         <a href="{{ route('mahasiswa.katalog') }}"
-                           class="footer-link">Katalog</a>
+                           class="footer-link">
+                            Katalog
+                        </a>
 
-                        <a href="#"
-                           class="footer-link">Panduan</a>
+                        <a href="{{ route('mahasiswa.katalog') }}"
+                           class="footer-link">
+                            Jelajahi Barang
+                        </a>
+
                     </div>
                 </div>
 
@@ -358,23 +478,37 @@
 
         </div>
 
+        <!-- FOOTER BOTTOM -->
         <div class="footer-bottom py-3">
             <div class="container d-flex flex-column flex-md-row
-                        justify-content-between gap-2">
+                        justify-content-between align-items-md-center gap-2">
 
                 <span>
                     &copy; {{ date('Y') }} Lab Inventory. All rights reserved.
                 </span>
 
-                <span>
-                    Sistem Informasi Peminjaman Peralatan Laboratorium
-                </span>
+                <div class="d-flex align-items-center gap-3 flex-wrap">
+
+                    <span>
+                        Sistem Informasi Peminjaman Peralatan Laboratorium
+                    </span>
+
+                    <a href="{{ route('admin.login') }}"
+                       class="footer-admin-link">
+
+                        <i class="bi bi-shield-lock me-1"></i>
+                        Administrator Access
+
+                    </a>
+
+                </div>
 
             </div>
         </div>
 
     </footer>
 
+    <!-- BOOTSTRAP JAVASCRIPT -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     @stack('scripts')
